@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Lima | Senior MarTech Lead & Growth Engineer Portfolio</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons for the beautiful custom skill badges -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config Customizations -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981', /* emerald main accent */
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            500: '#6366f1', /* indigo secondary accent */
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        slate: {
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        /* Custom styles for skill tags to ensure consistency */
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            color: #f3f4f6;
+            padding: 0.5rem 0.85rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .skill-tag:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-slate-950">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 font-extrabold text-slate-950 text-lg shadow-lg shadow-brand-500/20">
+                        DL
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-white text-lg tracking-wide block leading-none">Daniel Lima</span>
+                        <span class="text-xs text-brand-500 font-semibold tracking-wider uppercase">Senior MarTech Lead</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
+                    <a href="#experience" class="hover:text-brand-500 transition-colors">Experience</a>
+                    <a href="#skills" class="hover:text-brand-500 transition-colors">Skills</a>
+                    <a href="#stories" class="hover:text-brand-500 transition-colors">Success Stories</a>
+                    <a href="#simulator" class="hover:text-brand-500 transition-colors">ROI Simulator</a>
+                    <a href="#contact" class="px-4 py-2 bg-gradient-to-r from-brand-500 to-brand-600 text-slate-950 font-bold rounded-xl hover:opacity-90 hover:shadow-lg hover:shadow-brand-500/10 transition-all duration-200">Hire Me</a>
+                </div>
+                <!-- Mobile Navigation Trigger -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-400 hover:text-white focus:outline-none" aria-label="Toggle menu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-800 bg-slate-950/95 px-4 pt-2 pb-4 space-y-2">
+            <a href="#about" class="block py-2 text-slate-300 hover:text-brand-500 transition-colors">About</a>
+            <a href="#experience" class="block py-2 text-slate-300 hover:text-brand-500 transition-colors">Experience</a>
+            <a href="#skills" class="block py-2 text-slate-300 hover:text-brand-500 transition-colors">Skills</a>
+            <a href="#stories" class="block py-2 text-slate-300 hover:text-brand-500 transition-colors">Success Stories</a>
+            <a href="#simulator" class="block py-2 text-slate-300 hover:text-brand-500 transition-colors">ROI Simulator</a>
+            <a href="#contact" class="block w-full text-center px-4 py-3 bg-brand-500 text-slate-950 font-bold rounded-xl mt-4">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-24 md:py-32 bg-slate-950 overflow-hidden flex items-center min-h-[80vh]">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/5 blur-[120px] rounded-full -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[400px] h-[400px] bg-accent-500/5 blur-[100px] rounded-full -z-10"></div>
+        
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-500/10 border border-brand-500/20 rounded-full text-brand-500 text-xs font-bold uppercase tracking-wider">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                        </span>
+                        Available for Senior MarTech & Growth Engineering Roles
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1]">
+                        Bridging <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accent-500">Engineering</span><br/>
+                        & Hyper-Growth.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-400 max-w-2xl leading-relaxed">
+                        I am a technical, strategic, and hands-on MarTech leader with 10+ years of experience designing, integrating, and scaling complex marketing technology ecosystems that power performance and lifecycle marketing.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#contact" class="px-8 py-4 bg-gradient-to-r from-brand-500 to-brand-600 text-slate-950 font-bold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-transform shadow-lg shadow-brand-500/15">
+                            Hire Me
+                        </a>
+                        <a href="#stories" class="px-8 py-4 bg-slate-900 border border-slate-800 text-white font-semibold rounded-xl hover:bg-slate-800 transition">
+                            View Success Stories
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 hidden lg:block">
+                    <div class="relative p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm shadow-xl">
+                        <div class="flex items-center gap-2 mb-4 border-b border-slate-800 pb-3">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="text-xs text-slate-500 font-mono ml-2">daniel_lima.py</span>
+                        </div>
+                        <pre class="text-xs text-brand-500 font-mono space-y-1">
+<code>class GrowthEngineer:
+    def __init__(self):
+        self.name = "Daniel Lima"
+        self.experience = "10+ Years"
+        self.core_focus = ["Analytics", "Martech"]
+        self.tech_stack = ["Python", "JS", "SQL"]
+
+    def drive_roi(self, CAC_reduction=0.60):
+        # Delivering measurable growth
+        return f"ROAS boost & lower CAC!"</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-24 bg-slate-900/30">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-4">
+                    <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">About Me</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Who I Am & What I Stand For</h3>
+                </div>
+                <div class="lg:col-span-8 space-y-6 text-slate-300 leading-relaxed text-lg">
+                    <p>
+                        Highly technical, strategic, and hands-on MarTech leader with 10 plus years of experience designing, integrating, and scaling complex marketing technology ecosystems that power performance and lifecycle marketing. Expert at building, optimizing, and governing robust stacks including CDPs, CRM, attribution, and customer engagement engines using GTM web and server side, GA4, BigQuery, Segment, AppsFlyer, and Braze. 
+                    </p>
+                    <p>
+                        I partner directly with cross-functional Product, Engineering, Data, and Legal teams to define event taxonomies, design compliant tracking frameworks regarding GDPR and privacy, and manage third-party vendors. 
+                    </p>
+                    <p class="font-medium text-white border-l-2 border-brand-500 pl-4 bg-brand-500/5 py-2 rounded-r-xl">
+                        Driven by a personal passion for health and nutrition, I want to bring my automation expertise to your team to help millions of users live healthier lives through a beautifully scaled digital experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & CV Timeline Section -->
+    <section id="experience" class="py-24 bg-slate-900">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-16">
+                <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">Professional Journey</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Work Experience</h3>
+                <p class="text-slate-400 mt-2">A decade of engineering growth, designing telemetry systems, and managing technical martech integrations.</p>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div class="relative border-l border-slate-800 ml-4 md:ml-6 space-y-12">
+                
+                <!-- Role 1: eDreams -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-brand-500 shadow shadow-brand-500/40"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl sm:text-2xl font-bold text-white">Technical product manager - Martech</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">eDreams</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-brand-500/10 text-brand-500 rounded-full text-xs font-semibold">11/2025 - Present</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Define and own the cross-platform data-enablement and measurement roadmap across key media channels (Meta, YouTube, Tik Tok) and partners (AppsFlyer, Google Analytics), advising marketing on feasibility and operational strategies.</li>
+                            <li>Orchestrate web and app tracking, first-party audience creation, and marketing feeds; define detailed tracking specs (GTM, SDKs, data layers) and coordinate QA workflows with a dedicated engineering team.</li>
+                            <li>Partner with Legal and Compliance to design and maintain GDPR-compliant tracking and consent frameworks that seamlessly adapt to evolving operating system policies and platform requirements.</li>
+                            <li>Build, manage, and govern high-performing audience segments across Meta, TikTok, Criteo, Google Ads, Microsoft Ads, Apple Search Ads, and other major DSP networks.</li>
+                            <li>Establish continuous monitoring and auditing of tracking implementations; lead root-cause analysis on integrations, attribution, and data quality with dev teams, executing ad-hoc analyses to quantify tracking ROI.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 2: Isleño Island Homes -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl sm:text-2xl font-bold text-white">Freelance Head Of Growth & Automation</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">Isleño Island Homes</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">07/2025 - 10/2025</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Owned and scaled a multi-channel growth engine across Google Ads, Meta, LinkedIn, Affiliates, Email, WhatsApp, and SEO, using AI-assisted audience segmentation, creative iteration, and copy generation to optimise volume, lead quality, and cost efficiency.</li>
+                            <li>Built an AI-powered WhatsApp sales assistant using GPT, n8n, ActiveCampaign, and Monday CRM, delivering instant, multilingual responses, improving conversation-to-viewing conversion by 125%, and significantly reducing manual sales workload.</li>
+                            <li>Designed analytics and reporting infrastructure using GA4, BigQuery, and Looker Studio to support leadership-level, data-driven decision-making.</li>
+                            <li>Implemented ActiveCampaign from scratch and built a real-time CRM integration with Monday using n8n and custom JavaScript, enabling AI-driven personalisation, instant WhatsApp and email follow-ups, structured lead nurturing, and reducing response time from hours to seconds, increasing booking rates by 200%.</li>
+                            <li>Led CRO and experimentation across copy, design, and UX for long decision journeys, leveraging AI to generate, personalise, and iterate ad copy, landing page messaging, and lifecycle content at speed.</li>
+                            <li>Led and mentored performance marketers, defined SOPs, and acted as the bridge between Marketing, Sales, and Leadership to translate insights into repeatable growth playbooks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 3: DemandLab -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl sm:text-2xl font-bold text-white">Product & Marketing Analytics Lead</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">DemandLab</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">02/2024 - 06/2025</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Led advanced web and marketing tracking implementations using Google Tag Manager and custom JavaScript, ensuring accurate, privacy-compliant measurement across web and mobile.</li>
+                            <li>Built Python-based automation to ingest marketing reports directly from email into Google Sheets, eliminating manual work, reducing errors, and creating a scalable reporting foundation.</li>
+                            <li>Designed and maintained data layers, monitored tracking health, and debugged implementations to ensure high data quality and reliability.</li>
+                            <li>Built executive-ready dashboards and reporting pipelines using GA, BigQuery, and Looker Studio, translating complex data into actionable insights for Fortune 500 companies.</li>
+                            <li>Developed a custom Python web-scraping and data enrichment pipeline to collect and segment 500 fintech companies across Europe, the UK, and the Americas.</li>
+                            <li>Led launch measurement and execution in collaboration with Product and Engineering, defining success metrics and compliant tracking while optimizing Marketo landing pages and email templates to drive conversion and UX improvements.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 4: GetDreams -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl sm:text-2xl font-bold text-white">Growth Marketing Manager</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">GetDreams</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">01/2022 - 02/2024</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Built and scaled a multi-million performance marketing engine across Google Ads, Meta, Tik Tok, Apple Search Ads, Microsoft Ads, and affiliates, driving an 8x increase in paid users through data-led optimisation.</li>
+                            <li>Designed and implemented full-funnel web and mobile tracking using GTM (server-side), Segment, Mixpanel, and Adjust, partnering closely with Engineering and Product.</li>
+                            <li>Built an affiliate attribution pipeline capturing publisher-level IDs across multi-domain journeys, unlocking granular performance visibility and reducing CAC by 90% through smarter partner prioritisation.</li>
+                            <li>Led Braze SDK implementation across iOS and Android, enabling push, in-app, and lifecycle campaigns; supported IP warming, QA, and handover to growth teams.</li>
+                            <li>Built automation and data workflows using JavaScript, Python, and backend services to streamline data collection, transformation, and reporting.</li>
+                            <li>Designed and shipped a soft opt-in email onboarding flow, consolidating lists and improving marketing opt-in rates by 85% while remaining fully GDPR compliant.</li>
+                            <li>Maintained and customised WordPress sites to support growth experiments, landing pages, and conversion optimisation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 5: Locke Hotels -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Senior Digital Acquisition Manager</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">Locke Hotels</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">09/2020 - 01/2022</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, England, UK</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Led a data-driven acquisition strategy across paid and organic channels, supported by custom GTM and Google Analytics implementations to drive measurable revenue growth.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 6: Cathay Pacific -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Digital Marketing & eCommerce Manager Europe</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">Cathay Pacific Airways</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">08/2019 - 10/2020</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Led regional digital marketing across key paid and owned channels in European markets, managing a team of 4 and driving data-led optimisation with Product and Engineering using GA and Looker Studio.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 7: Qatar Airways -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Digital Marketing & eCommerce Lead</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">Qatar Airways</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">08/2017 - 08/2019</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Led multi-channel digital acquisition and analytics strategy, driving qualified traffic and eCommerce growth.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 8: Early Career -->
+                <div class="relative pl-8 sm:pl-10">
+                    <div class="absolute -left-[11px] top-1.5 h-5 w-5 rounded-full bg-slate-950 border-4 border-slate-700"></div>
+                    <div class="p-6 sm:p-8 bg-slate-950/60 rounded-2xl border border-slate-800/80 hover:border-slate-700 transition duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Early Career - SEM & Metasearch</h4>
+                                <span class="text-brand-500 font-semibold tracking-wide">Hostelworld & lastminute.com</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold">03/2014 - 08/2017</span>
+                                <span class="block text-xs text-slate-500 mt-1">London, United Kingdom</span>
+                            </div>
+                        </div>
+                        <ul class="text-slate-300 space-y-3 text-sm list-disc pl-5 leading-relaxed">
+                            <li>Built and optimised SEM and Metasearch campaigns end-to-end across travel verticals.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Block inside timeline wrapper flow -->
+            <div class="mt-16 pt-12 border-t border-slate-850">
+                <h3 class="text-2xl font-bold text-white mb-6">Education</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-950/40 rounded-xl border border-slate-850">
+                        <h4 class="font-bold text-white">Software Engineering Bootcamp</h4>
+                        <p class="text-sm text-brand-500 mt-1">Flatiron School</p>
+                    </div>
+                    <div class="p-6 bg-slate-950/40 rounded-xl border border-slate-850">
+                        <h4 class="font-bold text-white">BSc Economics / Travel & Tourism</h4>
+                        <p class="text-sm text-brand-500 mt-1">UNED</p>
+                    </div>
+                    <div class="p-6 bg-slate-950/40 rounded-xl border border-slate-850">
+                        <h4 class="font-bold text-white">HND Trade & Marketing</h4>
+                        <p class="text-sm text-brand-500 mt-1">Federico Garcia Lorca School</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Inventory Section -->
+    <section id="skills" class="py-24 bg-slate-950">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">Capabilities Matrix</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Skills & MarTech Stack</h3>
+                <p class="text-slate-400 mt-2">My complete capabilities matrix organized by operational domain, balanced between high-level acquisition strategy and direct hands-on technical execution.</p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Category 1: Growth & Customer Acquisition -->
+                <div class="p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm flex flex-col justify-between hover:border-slate-700 transition duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-brand-500/10 text-brand-500">
+                                <i class="fa-solid fa-bullseye text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white leading-tight">Growth & Paid Acquisition</h4>
+                                <p class="text-xs text-slate-400">Media buying & acquisition architecture</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag"><i class="fa-brands fa-google text-blue-500"></i> Google Ads</span>
+                            <span class="skill-tag"><i class="fa-solid fa-magnifying-glass text-slate-500"></i> Paid Search</span>
+                            <span class="skill-tag"><i class="fa-brands fa-apple text-slate-800"></i> Apple Search Ads</span>
+                            <span class="skill-tag"><i class="fa-brands fa-facebook text-blue-600"></i> Meta Ads</span>
+                            <span class="skill-tag"><i class="fa-brands fa-tiktok text-black"></i> Tik Tok Ads</span>
+                            <span class="skill-tag"><i class="fa-solid fa-users text-blue-400"></i> Paid Social</span>
+                            <span class="skill-tag"><i class="fa-solid fa-display text-purple-500"></i> Display Ads</span>
+                            <span class="skill-tag"><i class="fa-solid fa-chart-line text-green-500"></i> SEO</span>
+                            <span class="skill-tag"><i class="fa-solid fa-share-nodes text-teal-500"></i> Affiliate Marketing</span>
+                            <span class="skill-tag"><i class="fa-solid fa-envelope text-red-400"></i> Email Marketing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: MarTech & Platforms -->
+                <div class="p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm flex flex-col justify-between hover:border-slate-700 transition duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-accent-500/10 text-accent-500">
+                                <i class="fa-solid fa-toolbox text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white leading-tight">MarTech Ecosystems</h4>
+                                <p class="text-xs text-slate-400">CDPs, Engagement Engines & MMPs</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag"><i class="fa-solid fa-toolbox text-slate-700"></i> Martech</span>
+                            <span class="skill-tag"><i class="fa-solid fa-sitemap text-green-600"></i> Segment</span>
+                            <span class="skill-tag"><i class="fa-solid fa-mobile-alt text-blue-500"></i> Appsflyer</span>
+                            <span class="skill-tag"><i class="fa-solid fa-fire text-orange-600"></i> Braze</span>
+                            <span class="skill-tag"><i class="fa-solid fa-bullseye text-purple-700"></i> Marketo</span>
+                            <span class="skill-tag"><i class="fa-solid fa-bolt text-yellow-500"></i> Active Campaign</span>
+                            <span class="skill-tag"><i class="fa-brands fa-google text-orange-500"></i> Google Tag Manager</span>
+                            <span class="skill-tag"><i class="fa-solid fa-chart-bar text-orange-500"></i> GA4</span>
+                            <span class="skill-tag"><i class="fa-solid fa-chart-pie text-purple-600"></i> Mixpanel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Programming & Web Development -->
+                <div class="p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm flex flex-col justify-between hover:border-slate-700 transition duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-yellow-500/10 text-yellow-500">
+                                <i class="fa-solid fa-code text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white leading-tight">Programming & Web</h4>
+                                <p class="text-xs text-slate-400">Scripting, schema integration & database query</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag"><i class="fa-brands fa-js text-yellow-500 font-bold"></i> Javascript</span>
+                            <span class="skill-tag"><i class="fa-brands fa-python text-blue-500"></i> Python</span>
+                            <span class="skill-tag"><i class="fa-solid fa-database text-blue-400"></i> SQL</span>
+                            <span class="skill-tag"><i class="fa-brands fa-html5 text-orange-500"></i> HTML</span>
+                            <span class="skill-tag"><i class="fa-brands fa-css3-alt text-blue-500"></i> CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Analytics, Automation & AI -->
+                <div class="p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm flex flex-col justify-between hover:border-slate-700 transition duration-300">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-teal-500/10 text-teal-500">
+                                <i class="fa-solid fa-flask text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white leading-tight">Analytics, Automation & AI</h4>
+                                <p class="text-xs text-slate-400">Cloud pipelines, scraping & automated tasks</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag"><i class="fa-solid fa-server text-blue-600"></i> BigQuery</span>
+                            <span class="skill-tag"><i class="fa-solid fa-eye text-sky-500"></i> Looker Studio</span>
+                            <span class="skill-tag"><i class="fa-solid fa-filter text-indigo-400"></i> Funnel.io</span>
+                            <span class="skill-tag"><i class="fa-solid fa-network-wired text-red-500"></i> n8n</span>
+                            <span class="skill-tag"><i class="fa-solid fa-brain text-purple-400"></i> Claude</span>
+                            <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i> Gemini</span>
+                            <span class="skill-tag"><i class="fa-solid fa-robot text-emerald-500"></i> ChatGPT</span>
+                            <span class="skill-tag"><i class="fa-solid fa-flask text-teal-500"></i> A/B Testing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Ops & Agile Delivery -->
+                <div class="p-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm flex flex-col justify-between hover:border-slate-700 transition duration-300 md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="h-10 w-10 flex items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
+                                <i class="fa-solid fa-rotate text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-white leading-tight">Process & Leadership</h4>
+                                <p class="text-xs text-slate-400">Agile project sync & cross-team execution</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag"><i class="fa-solid fa-users-cog text-slate-600"></i> Team Leadership</span>
+                            <span class="skill-tag"><i class="fa-solid fa-rotate text-indigo-500"></i> Agile Methodologies</span>
+                            <span class="skill-tag"><i class="fa-solid fa-tasks text-indigo-600"></i> Project Management</span>
+                            <span class="skill-tag"><i class="fa-solid fa-project-diagram text-gray-500"></i> Workfront Fusion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories & Achievements Section -->
+    <section id="stories" class="py-24 bg-slate-900/30">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">Proven Impact</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Success Stories & Case Studies</h3>
+                    <p class="text-slate-400 mt-2 max-w-xl">Deep architectural stories structured with the STAR method (Situation, Task, Action, Result) extracted directly from <span class="text-slate-300 font-semibold">"Sucess stories.docx.pdf"</span> and <span class="text-slate-300 font-semibold">"Daniel Lima - Yazio.pdf"</span>.</p>
+                </div>
+                <!-- Categories Filtering Tab Controls -->
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <button onclick="filterStories('all')" id="tab-all" class="story-tab px-4 py-2 bg-brand-500 text-slate-950 rounded-lg transition">All Stories</button>
+                    <button onclick="filterStories('martech')" id="tab-martech" class="story-tab px-4 py-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg transition">MarTech & Tracking</button>
+                    <button onclick="filterStories('automation')" id="tab-automation" class="story-tab px-4 py-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg transition">Automation & AI</button>
+                    <button onclick="filterStories('growth')" id="tab-growth" class="story-tab px-4 py-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 rounded-lg transition">Growth & Ads</button>
+                </div>
+            </div>
+
+            <!-- Success Stories Dashboard/Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="stories-grid">
+                
+                <!-- Story 1 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Multi-Domain Affiliate Publisher ID Tracking</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> At eDreams (formerly Dreams), I realized we were missing key tracking data at the publisher level for our top marketing spend channel: affiliates.</p>
+                            <p><strong>Task:</strong> Capture affiliate publisher IDs across two different domains managed by separate platforms, passing events through an intermediate AWS Lambda server.</p>
+                            <p><strong>Action:</strong> Modified frontend JS on landing pages to write identifiers to cookies. Integrated downstream payload delivery within custom Ruby backend tracking classes, directing segments into Mixpanel, GA4, and Segment.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">-60% CAC</span>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Segment Server-to-Server (S2S) Tracking</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Leaving paid social campaign efficiency on the table due to poor matching of offline conversion signals to click identifiers (fbp/fbc).</p>
+                            <p><strong>Task:</strong> Persist user Meta click identifiers seamlessly during multi-domain transitions and populate Segment S2S payloads.</p>
+                            <p><strong>Action:</strong> Wrote custom Javascript tracking to intercept incoming fbclid query strings, persist in cookies, and upgraded backend Ruby payloads to consistently send enriched conversion inputs to Segment server-to-server endpoints.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Robust Match Quality</span>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Meta Dynamic Ads & Event Governance</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Inconsistent telemetry naming conventions, missing deduplication data layers, and catalog alignment gaps preventing deployment of dynamic ads.</p>
+                            <p><strong>Task:</strong> Standardize pixel telemetry, enforce deterministic identifier mapping, and define data models for catalog ingestion.</p>
+                            <p><strong>Action:</strong> Implemented a secure event_id strategy matching checkout IDs across web and mobile. Reorganized standard taxonomy endpoints with strict custom schemas mapping context items cleanly.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+50% ROAS Improvement</span>
+                    </div>
+                </div>
+
+                <!-- Story 4 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Isleño Homes</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">AI WhatsApp Sales Assistant Automation</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Inbound property leads dropped off significantly because our sales follow-up was manual, and response times were too long.</p>
+                            <p><strong>Task:</strong> Build an end-to-end automated system that replies to leads immediately in the correct language with exact property details.</p>
+                            <p><strong>Action:</strong> Integrated n8n, Monday CRM, ActiveCampaign, and GPT. Programmed a workflow that scrapes live property pages upon incoming message triggers and replies dynamically within a 450-character limit.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+125% Conversion Boost</span>
+                    </div>
+                </div>
+
+                <!-- Story 5 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Isleño Homes</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">AI-Powered Cross-Sell Engine</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Evergreen marketing ads linked to properties that were already sold, creating dead-ends and customer drop-offs.</p>
+                            <p><strong>Task:</strong> Build a system to suggest matching alternatives dynamically (using price, rooms, and location thresholds) to maintain booking momentum.</p>
+                            <p><strong>Action:</strong> Added checks in ActiveCampaign triggering n8n scenarios. Implemented semantic GPT node matches across the database and updated users automatically with alternative links.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+70% Booked Viewings</span>
+                    </div>
+                </div>
+
+                <!-- Story 6 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Braze SDK Custom Integration</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Needed to integrate mobile lifecycle marketing tools from scratch for iOS & Android with custom behaviors and event structures.</p>
+                            <p><strong>Task:</strong> Implement and QA Braze SDK end-to-end to support triggered multi-channel CRM onboarding flows.</p>
+                            <p><strong>Action:</strong> Collaborated with dev squads to align custom JSON payloads. Designed the testing protocol, established push-token registrations, and supported marketing through IP warming workflows.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">98% Push Delivery Rate</span>
+                    </div>
+                </div>
+
+                <!-- Story 7 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Braze Pre-existing Push Token Migration</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> App released prior to Braze SDK implementation, leaving thousands of legacy push tokens unregistered and unaddressable inside Braze.</p>
+                            <p><strong>Task:</strong> Manually and securely ingest existing user device tokens into the newly configured Braze accounts.</p>
+                            <p><strong>Action:</strong> Programmed a rate-limited Node.js script querying local DB user entries and posting matched batch requests using Braze's `/users/track` secure API endpoint with proper error handles.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">50K+ Ingested & +15% Subscriptions</span>
+                    </div>
+                </div>
+
+                <!-- Story 8 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Locke Hotels</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Regional Analytics Enablement</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> High central operational overhead because local hotel marketing teams lacked the training to navigate Adobe Analytics dashboard interfaces.</p>
+                            <p><strong>Task:</strong> Elevate global data maturity and local team self-sufficiency through structured education programs.</p>
+                            <p><strong>Action:</strong> Designed and conducted a dual-track webinar program (covering beginners' fundamentals and advanced segmented breakdowns) alongside custom visual templates.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">-30% Ad-Hoc Requests</span>
+                    </div>
+                </div>
+
+                <!-- Story 9 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Isleño Homes</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">ActiveCampaign & Monday CRM Integration</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> No marketing automation was established at Isleño, forcing sales agents to send outreach and follow-ups manually.</p>
+                            <p><strong>Task:</strong> Connect Monday CRM dynamically with ActiveCampaign to enable automated trigger journeys with real-time syncs.</p>
+                            <p><strong>Action:</strong> Built webhook-driven automation pipelines inside n8n to format, sanitize, and pass data records bi-directionally without infinite loop triggers.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+80% Booking Rate Uplift</span>
+                    </div>
+                </div>
+
+                <!-- Story 10 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Locke Hotels</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Metasearch Integration (Bookassist)</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> No metasearch tracking, resulting in high OTA commission rates and lack of parity visibility across travel publishers.</p>
+                            <p><strong>Task:</strong> Configure real-time API XML connectivity feeds with Bookassist for Google Hotel Ads and TripAdvisor.</p>
+                            <p><strong>Action:</strong> Coordinated with engineers to build robust pricing feeds. Monitored delivery rates and built pricing intelligence models to detect OTA undercut behaviors.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Metasearch Traffic Tripled</span>
+                    </div>
+                </div>
+
+                <!-- Story 11 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">Hostelworld</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">SEM Incrementality Bidding Framework</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Bidding blindly on recurring users, paying high acquisition costs for conversions that would have occurred organically.</p>
+                            <p><strong>Task:</strong> Isolate incremental lift and optimize bidding efficiency using Customer Match segments.</p>
+                            <p><strong>Action:</strong> Split first-party audience datasets into test and control groups. Tested bid sensitivity variations (+15%/-15%) over a 30-day window.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+50% High-ATV Lift</span>
+                    </div>
+                </div>
+
+                <!-- Story 12 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">Isleño Homes</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Sender Identity & Tone A/B Experiment</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Low open rates and poor booking performance caused by automated campaign emails from generic marketing domains.</p>
+                            <p><strong>Task:</strong> Test hypothesis that warm, human outreach from assigned agents out-performs generic newsletters.</p>
+                            <p><strong>Action:</strong> Configured a split test with 1,500 active contacts. Managed execution until reaching a clean 95% statistical significance threshold.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+40% Bookings Increase</span>
+                    </div>
+                </div>
+
+                <!-- Story 13 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">GetDreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Affiliate Funnel Incentive Experiment</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Affiliate publishers prioritized competitors because completed applications took too long to attribute conversion credits.</p>
+                            <p><strong>Task:</strong> Restructure incentive mechanisms earlier in the funnel to trigger publisher engagement while managing CAC risk.</p>
+                            <p><strong>Action:</strong> Shifted payout model to a lower CPA for initiated applications, paired with an optimized application funnel to prevent downstream dropoff.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+300% Affiliate Traffic</span>
+                    </div>
+                </div>
+
+                <!-- Story 14 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">GetDreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Unified Marketing Measurement</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Budget planning relies too much on last-click models, misattributing upper-funnel influence on iOS devices.</p>
+                            <p><strong>Task:</strong> Build a unified attribution source combining MMM, incrementality tests, and multi-touch modeling.</p>
+                            <p><strong>Action:</strong> Gathered, cleaned, and reconciled 2 years of granular channel metrics. Replaced last-click reporting with a custom time-decay attribution model.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Clean Conversion Visibility</span>
+                    </div>
+                </div>
+
+                <!-- Story 15 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Sustainable Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Python Opera Reporting Automation</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Team spent hours manually downloading daily Opera reports from emails and typing metrics into Google Sheets.</p>
+                            <p><strong>Task:</strong> Automate data extraction and transfer from incoming mail attachments directly to cloud spreadsheets.</p>
+                            <p><strong>Action:</strong> Developed a Python script to scan inbox threads, extract report tables, and map them to Sheets using API credentials.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">0 Manual Entry Hours</span>
+                    </div>
+                </div>
+
+                <!-- Story 16 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">DemandLab</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Fintech Market Scraper & Data Enrichment</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Needed a highly targeted fintech segment list, but public profile platforms were gated or protected with anti-scraping systems.</p>
+                            <p><strong>Task:</strong> Build a programmatic crawler to enrich company metadata securely at scale without triggering blocks.</p>
+                            <p><strong>Action:</strong> Programmed a Python system using Selenium and BeautifulSoup. Searched Google search indices using advanced site operators to collect profile URLs.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">500 enriched fintech targets</span>
+                    </div>
+                </div>
+
+                <!-- Story 17 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Analytics Team</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Google Ads Anomaly Detection Script</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Complexity of monitoring dozens of campaigns led to unnoticed delivery issues and budget burn spikes.</p>
+                            <p><strong>Task:</strong> Implement automated event-driven alerts to notify the team of unusual campaign metrics immediately.</p>
+                            <p><strong>Action:</strong> Wrote a Javascript script using the Google Ads API to fetch real-time metrics. Programmed an integrated Node.js script to check thresholds and trigger email alerts.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Zero Sped Leakage</span>
+                    </div>
+                </div>
+
+                <!-- Story 18 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Product Analytics</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Product Feature Success Metrics & Analytics</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> PM team lacked product engagement telemetry to measure the adoption of a new search filter feature.</p>
+                            <p><strong>Task:</strong> Define tracking taxonomies and build analytics reporting to validate user adoption metrics.</p>
+                            <p><strong>Action:</strong> Built custom GA4 event tags in GTM to monitor menu expansions and filter option clicks. Visualized tracking logs in Looker Studio dashboards.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Telemetry Aligned with PMs</span>
+                    </div>
+                </div>
+
+                <!-- Story 19 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">Growth Engineering</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Email Soft Opt-In Signup Optimization</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Low opt-in rates because only one of four marketing mailing lists was selected by default at signup.</p>
+                            <p><strong>Task:</strong> Streamline email onboarding while maintaining strict GDPR compliance guidelines.</p>
+                            <p><strong>Action:</strong> Migrated database schemas to consolidate four channels into one unified newsletter preference, keeping it checked by default.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+70% Opt-In Growth</span>
+                    </div>
+                </div>
+
+                <!-- Story 20 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">DemandLab</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Firebase Mobile Analytics Implementation</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Client needed cross-device user mapping, but mobile telemetry didn't match their GA4 web definitions.</p>
+                            <p><strong>Task:</strong> Align cross-device user mapping across web and mobile platforms.</p>
+                            <p><strong>Action:</strong> Programmed SHA-256 user ID hashing across mobile app events. Created detailed tracking specifications mapping parameters for development teams.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Unified Cross-Device Analytics</span>
+                    </div>
+                </div>
+
+                <!-- Story 21 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Competitive Intelligence</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">Google Search Ads Scraper & Tracker</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> High manual overhead tracking competitors' real-time Google search ads and pricing shifts.</p>
+                            <p><strong>Task:</strong> Automate search results capture and parse ad metadata programmatically.</p>
+                            <p><strong>Action:</strong> Developed a Node.js scraper using Playwright to run headless browsers, parse HTML, extract data-text-ad tags, and update Google Sheets automatically.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Real-Time Competitor Insights</span>
+                    </div>
+                </div>
+
+                <!-- Story 22 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Dreams</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">SKAN Conversion Mapping (Adjust)</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Missing key event conversion signals for iOS campaign optimization following Apple's privacy-friendly framework changes.</p>
+                            <p><strong>Task:</strong> Implement dynamic 6-bit mapping in Adjust to measure onboarding performance accurately.</p>
+                            <p><strong>Action:</strong> Designed bit-based metrics mapping user milestones (registrations, deposits, setups) and deployed SDK event tracking logic.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">+30% iOS ROAS Lift</span>
+                    </div>
+                </div>
+
+                <!-- Story 23 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Analytics</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">GA4 Empty Event SQL Debugging</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Dropdown menu interaction metrics were recording blank values in production dashboards.</p>
+                            <p><strong>Task:</strong> Determine the root cause of blank value issues across dynamic customer events.</p>
+                            <p><strong>Action:</strong> Queried raw GA4 logs in BigQuery using LAG() window functions. Discovered CSS collisions from a temporary landing page element deployed within a specific time window.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">100% Tracking Resolution</span>
+                    </div>
+                </div>
+
+                <!-- Story 24 -->
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
+                            <span class="text-xs text-slate-500">Penske</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white mb-3">BigQuery Funnel Data Modeling</h4>
+                        <div class="space-y-3 text-xs text-slate-400">
+                            <p><strong>Situation:</strong> Client couldn't identify whether users utilized page filters before dropping off, as raw GA4 logs weren't segmented by session behavior.</p>
+                            <p><strong>Task:</strong> Build session-level behavioral models to categorize user drop-off trends.</p>
+                            <p><strong>Action:</strong> Designed multi-level CTE views in BigQuery mapping session actions ("visit", "filter", "select"). Integrated output files into Looker Studio dashboards.</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
+                        <span class="text-xl font-black text-brand-500">Actionable Drop-off Analysis</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-slate-950 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.08),rgba(255,255,255,0))]"></div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase">Get In Touch</h2>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Let's build something exceptional together</h3>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        Whether you are looking to scale your conversion telemetry, build AI workflows, optimize media CAC, or chat about growth strategies—reach out to me.
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div class="h-10 w-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <span class="text-sm font-medium">daniel.echuaca.lima@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div class="h-10 w-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <a href="https://www.linkedin.com/in/danielima/" target="_blank" rel="noopener" class="text-sm font-medium hover:text-brand-500 transition">linkedin.com/in/danielima</a>
+                        </div>
+                        <div class="flex items-center gap-4 text-slate-300">
+                            <div class="h-10 w-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-brand-500">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="text-sm font-medium">London, United Kingdom</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <div class="p-8 bg-slate-900/40 border border-slate-800/80 rounded-2xl backdrop-blur-sm shadow-xl">
+                        <form id="contact-form" class="space-y-4" onsubmit="handleFormSubmit(event)">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Your Name</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none text-white text-sm transition">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Email Address</label>
+                                    <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none text-white text-sm transition">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Subject</label>
+                                <input type="text" required placeholder="MarTech Architecture Project" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none text-white text-sm transition">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Message</label>
+                                <textarea required rows="4" placeholder="Let's build or integrate..." class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl focus:border-brand-500 focus:ring-1 focus:ring-brand-500 outline-none text-white text-sm transition"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-brand-500 text-slate-950 font-bold rounded-xl hover:bg-brand-600 active:scale-[0.99] transition duration-200 shadow-lg shadow-brand-500/10">
+                                Send Message
+                            </button>
+                            <p id="form-feedback" class="hidden text-sm text-center text-brand-500 font-medium pt-2"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MarTech ROI Simulator Section (Positioned as the last section) -->
+    <section id="simulator" class="py-24 bg-slate-900 border-t border-slate-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">Live Value Calculator</h2>
+                <h3 class="text-3xl sm:text-4xl font-extrabold text-white">MarTech ROI & Savings Simulator</h3>
+                <p class="text-slate-400 mt-2">Toggle my telemetry and automation configurations dynamically to calculate projected annual performance benefits and direct cost savings.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Inputs Box -->
+                <div class="lg:col-span-7 bg-slate-950 p-6 sm:p-8 rounded-2xl border border-slate-850 space-y-6">
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-brand-500"></i> Setup Inputs
+                        </h4>
+                        
+                        <div class="space-y-6">
+                            <!-- Budget Slider -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-300 font-semibold">Monthly Marketing Ad Spend</span>
+                                    <span id="label-spend" class="text-brand-500 font-bold">$100,000</span>
+                                </div>
+                                <input type="range" id="input-spend" min="5000" max="1000000" step="5000" value="100000" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                            </div>
+
+                            <!-- Average CAC Slider -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-slate-300 font-semibold">Current Customer Acquisition Cost (CAC)</span>
+                                    <span id="label-cac" class="text-brand-500 font-bold">$100</span>
+                                </div>
+                                <input type="range" id="input-cac" min="10" max="500" step="5" value="100" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Activators -->
+                    <div class="pt-4 border-t border-slate-850">
+                        <h4 class="text-sm font-extrabold text-white uppercase tracking-wider mb-3">Deploy Configurations</h4>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <!-- Checkbox 1 -->
+                            <label class="flex items-start gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer select-none hover:border-slate-700 transition">
+                                <input type="checkbox" id="check-affiliate" checked class="mt-1 h-4 w-4 rounded border-slate-800 text-brand-500 focus:ring-brand-500 bg-slate-950">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">Affiliate Tracking Fix</span>
+                                    <span class="block text-xs text-slate-400">Cuts acquisition waste (-50% CAC)</span>
+                                </div>
+                            </label>
+
+                            <!-- Checkbox 2 -->
+                            <label class="flex items-start gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer select-none hover:border-slate-700 transition">
+                                <input type="checkbox" id="check-meta" checked class="mt-1 h-4 w-4 rounded border-slate-800 text-brand-500 focus:ring-brand-500 bg-slate-950">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">Meta Dynamic Ads Setup</span>
+                                    <span class="block text-xs text-slate-400">Boosts matching signals (+50% ROAS)</span>
+                                </div>
+                            </label>
+
+                            <!-- Checkbox 3 -->
+                            <label class="flex items-start gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer select-none hover:border-slate-700 transition">
+                                <input type="checkbox" id="check-bot" class="mt-1 h-4 w-4 rounded border-slate-800 text-brand-500 focus:ring-brand-500 bg-slate-950">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">WhatsApp Conversational AI</span>
+                                    <span class="block text-xs text-slate-400">Enhance booking rates (+125% conv)</span>
+                                </div>
+                            </label>
+
+                            <!-- Checkbox 4 -->
+                            <label class="flex items-start gap-3 p-4 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer select-none hover:border-slate-700 transition">
+                                <input type="checkbox" id="check-soft" class="mt-1 h-4 w-4 rounded border-slate-800 text-brand-500 focus:ring-brand-500 bg-slate-950">
+                                <div>
+                                    <span class="block text-sm font-bold text-white">Soft Opt-In Signup Funnel</span>
+                                    <span class="block text-xs text-slate-400">Grow subscriber volume (+70% opt-in)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outputs Display Box -->
+                <div class="lg:col-span-5 grid gap-6">
+                    <!-- Card 1: Annual ROI Savings -->
+                    <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-brand-500/30 p-8 rounded-2xl shadow-xl flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-1">Estimated Annual Savings</span>
+                            <div class="text-4xl sm:text-5xl font-black text-white tracking-tight" id="result-savings">$0</div>
+                            <p class="text-xs text-slate-400 mt-2">Formulated from programmatic tracking efficiency and optimization benefits.</p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-400">Total Acquisitions Generated</span>
+                            <span class="text-lg font-bold text-white" id="result-volume">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Performance Summary metrics -->
+                    <div class="bg-slate-950 p-6 rounded-2xl border border-slate-850 space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Forecasted Performance Impact</h4>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="p-4 bg-slate-900/40 border border-slate-800 rounded-xl">
+                                <span class="block text-2xl font-bold text-brand-500" id="result-efficiency">0%</span>
+                                <span class="block text-[10px] text-slate-400 uppercase tracking-wider mt-1">CAC Reduction</span>
+                            </div>
+                            <div class="p-4 bg-slate-900/40 border border-slate-800 rounded-xl">
+                                <span class="block text-2xl font-bold text-accent-500" id="result-optin">0%</span>
+                                <span class="block text-[10px] text-slate-400 uppercase tracking-wider mt-1">Opt-In Rate Increase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-slate-500 text-sm">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="font-extrabold text-white text-md">Daniel Lima</span>
+                    <span class="text-xs block mt-1">Growth Engineer & Senior MarTech Lead Portfolio</span>
+                </div>
+                <div class="flex gap-6 text-slate-400">
+                    <a href="#about" class="hover:text-brand-500 transition">About</a>
+                    <a href="#experience" class="hover:text-brand-500 transition">Experience</a>
+                    <a href="#skills" class="hover:text-brand-500 transition">Skills</a>
+                    <a href="#stories" class="hover:text-brand-500 transition">Success Stories</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <p>&copy; 2026 Daniel Lima. All rights reserved. Built natively using Tailwind CSS.</p>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/in/danielima/" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="mailto:daniel.echuaca.lima@gmail.com" class="hover:text-white transition"><i class="fa-solid fa-envelope"></i> Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic & Scripts -->
+    <script>
+        // Toggle Mobile Navigation Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter Success Stories
+        function filterStories(category) {
+            const cards = document.querySelectorAll('.story-card');
+            const tabs = document.querySelectorAll('.story-tab');
+
+            // Toggle Tab active state styles
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brand-500', 'text-slate-950');
+                tab.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+            });
+
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                activeTab.classList.add('bg-brand-500', 'text-slate-950');
+            }
+
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // MarTech ROI Simulator Calculations
+        const inputSpend = document.getElementById('input-spend');
+        const inputCac = document.getElementById('input-cac');
+
+        const checkAffiliate = document.getElementById('check-affiliate');
+        const checkMeta = document.getElementById('check-meta');
+        const checkBot = document.getElementById('check-bot');
+        const checkSoft = document.getElementById('check-soft');
+
+        const labelSpend = document.getElementById('label-spend');
+        const labelCac = document.getElementById('label-cac');
+
+        const resultSavings = document.getElementById('result-savings');
+        const resultVolume = document.getElementById('result-volume');
+        const resultEfficiency = document.getElementById('result-efficiency');
+        const resultOptin = document.getElementById('result-optin');
+
+        function calculateROI() {
+            const spend = parseFloat(inputSpend.value);
+            const cacInput = parseFloat(inputCac.value);
+
+            // Update range slider labels
+            labelSpend.innerText = '$' + spend.toLocaleString();
+            labelCac.innerText = '$' + cacInput.toLocaleString();
+
+            // Set multipliers based on deployed switches
+            let cacMultiplier = 1.0;
+            let trackingEfficiencyBoost = 0;
+            let optinBoost = 0;
+
+            if (checkAffiliate.checked) {
+                cacMultiplier *= 0.50; // -50% CAC reduction based on eDreams success story
+                trackingEfficiencyBoost += 50;
+            }
+            if (checkMeta.checked) {
+                cacMultiplier *= 0.85; // Additional -15% acquisition savings
+                trackingEfficiencyBoost += 15;
+            }
+            if (checkBot.checked) {
+                cacMultiplier *= 0.90; // CRM automation saves sales resource time
+                trackingEfficiencyBoost += 10;
+            }
+            if (checkSoft.checked) {
+                optinBoost += 70; // +70% list growth based on our soft-optin feature
+            }
+
+            const targetCac = cacInput * cacMultiplier;
+            const absoluteCacReductionPercent = Math.round((1 - (targetCac / cacInput)) * 100);
+
+            // Annual customer volume outputs
+            const baseAnnualCustomers = (spend / cacInput) * 12;
+            const optimizedAnnualCustomers = (spend / targetCac) * 12;
+            const differenceVolume = Math.round(optimizedAnnualCustomers - baseAnnualCustomers);
+
+            // Total financial savings output
+            const annualSpend = spend * 12;
+            const baseCustomerCostForSameOptimizedVolume = optimizedAnnualCustomers * cacInput;
+            const simulatedSavings = baseCustomerCostForSameOptimizedVolume - annualSpend;
+
+            // Render calculations inside fields
+            resultSavings.innerText = '$' + Math.round(simulatedSavings).toLocaleString();
+            resultVolume.innerText = Math.round(optimizedAnnualCustomers).toLocaleString();
+            resultEfficiency.innerText = absoluteCacReductionPercent + '%';
+            resultOptin.innerText = '+' + optinBoost + '%';
+        }
+
+        // Attach listeners to simulator inputs
+        [inputSpend, inputCac, checkAffiliate, checkMeta, checkBot, checkSoft].forEach(el => {
+            el.addEventListener('input', calculateROI);
+            el.addEventListener('change', calculateROI);
+        });
+
+        // Contact Form Feedback Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.innerText = "Thank you! I will get back to you shortly.";
+            feedback.classList.remove('hidden');
+            document.getElementById('contact-form').reset();
+        }
+
+        // Initialize calculations on script loaded
+        window.onload = function() {
+            calculateROI();
+        };
+    </script>
+</body>
+</html>
