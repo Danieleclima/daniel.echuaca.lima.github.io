@@ -201,10 +201,7 @@
                     </p>
                     <p>
                         I partner directly with cross-functional Product, Engineering, Data, and Legal teams to define event taxonomies, design compliant tracking frameworks regarding GDPR and privacy, and manage third-party vendors. 
-                    </p>
-                    <p class="font-medium text-white border-l-2 border-brand-500 pl-4 bg-brand-500/5 py-2 rounded-r-xl">
-                        Driven by a personal passion for health and nutrition, I want to bring my automation expertise to your team to help millions of users live healthier lives through a beautifully scaled digital experience.
-                    </p>
+                    </p>                    
                 </div>
             </div>
         </div>
@@ -566,7 +563,7 @@
                 <div>
                     <h2 class="text-sm font-extrabold text-brand-500 tracking-wider uppercase mb-3">Proven Impact</h2>
                     <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Success Stories & Case Studies</h3>
-                    <p class="text-slate-400 mt-2 max-w-xl">Deep architectural stories structured with the STAR method (Situation, Task, Action, Result) extracted directly from <span class="text-slate-300 font-semibold">"Sucess stories.docx.pdf"</span> and <span class="text-slate-300 font-semibold">"Daniel Lima - Yazio.pdf"</span>.</p>
+                    <p class="text-slate-400 mt-2 max-w-xl">Deep architectural stories structured with the STAR method (Situation, Task, Action, Result).</p>
                 </div>
                 <!-- Categories Filtering Tab Controls -->
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
@@ -578,485 +575,85 @@
             </div>
 
             <!-- Success Stories Dashboard/Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="stories-grid">
+            <div class="grid md:grid-cols-2 gap-8" id="stories-grid">
                 
                 <!-- Story 1 -->
                 <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
+                            <span class="text-xs text-slate-500">eDreams</span>
                         </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Multi-Domain Affiliate Publisher ID Tracking</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> At eDreams (formerly Dreams), I realized we were missing key tracking data at the publisher level for our top marketing spend channel: affiliates.</p>
-                            <p><strong>Task:</strong> Capture affiliate publisher IDs across two different domains managed by separate platforms, passing events through an intermediate AWS Lambda server.</p>
-                            <p><strong>Action:</strong> Modified frontend JS on landing pages to write identifiers to cookies. Integrated downstream payload delivery within custom Ruby backend tracking classes, directing segments into Mixpanel, GA4, and Segment.</p>
+                        <h4 class="text-lg font-bold text-white mb-4">Multi-Domain Affiliate Publisher ID Tracking</h4>
+                        <div class="space-y-4 text-sm text-slate-400 leading-relaxed">
+                            <p><strong class="text-slate-300">Situation:</strong> Our top-spending affiliate marketing channel suffered from a critical data gap. We were unable to track performance at the publisher level, making it impossible to optimize spend or prioritize our highest-performing partners across a complex multi-domain architecture.</p>
+                            <p><strong class="text-slate-300">Task:</strong> Capture and persist the affiliate publisher ID across a fragmented user journey involving a third-party partner domain and a serverless AWS Lambda event ingestion layer, ultimately routing this data into downstream analytics platforms.</p>
+                            <p><strong class="text-slate-300">Action:</strong> I collaborated with engineering to refactor the landing page JavaScript, successfully capturing the publisher ID from URL parameters and persisting it via cookies. I then updated our backend Ruby scripts to intercept incoming AWS Lambda requests, extract the ID, and securely forward the enriched payloads to Segment, Mixpanel, and Google Analytics. I also built unit tests and executed end-to-end staging validations.</p>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-5 rounded-b-2xl">
                         <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">-60% CAC</span>
+                        <span class="text-2xl font-black text-brand-500">-60% CAC</span>
                     </div>
                 </div>
 
                 <!-- Story 2 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
+                            <span class="text-xs text-slate-500">eDreams</span>
                         </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Segment Server-to-Server (S2S) Tracking</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Leaving paid social campaign efficiency on the table due to poor matching of offline conversion signals to click identifiers (fbp/fbc).</p>
-                            <p><strong>Task:</strong> Persist user Meta click identifiers seamlessly during multi-domain transitions and populate Segment S2S payloads.</p>
-                            <p><strong>Action:</strong> Wrote custom Javascript tracking to intercept incoming fbclid query strings, persist in cookies, and upgraded backend Ruby payloads to consistently send enriched conversion inputs to Segment server-to-server endpoints.</p>
+                        <h4 class="text-lg font-bold text-white mb-4">Meta Dynamic Ads & Event Governance</h4>
+                        <div class="space-y-4 text-sm text-slate-400 leading-relaxed">
+                            <p><strong class="text-slate-300">Situation:</strong> While auditing our Meta tracking, I discovered missing deduplication signals, noisy generic events, and gaps in catalog alignment that were heavily degrading campaign performance and blocking the launch of automated Dynamic Ads.</p>
+                            <p><strong class="text-slate-300">Task:</strong> Enforce strict first-party measurement governance, design a full-funnel event taxonomy mapped perfectly to Meta's standard events, and build the data pipelines to align internal product schemas for Dynamic Ads ingestion.</p>
+                            <p><strong class="text-slate-300">Action:</strong> I engineered a deterministic `event_id` strategy tied to backend checkout IDs, ensuring flawless deduplication between the Meta Pixel and Conversions API (CAPI). I mapped critical funnel actions (AddToCart, AddPaymentInfo) to standard events and restructured catalog schemas (content_type, value/currency) to meet Dynamic Ads requirements. Finally, I applied advanced matching protocols to securely transmit hashed identifiers.</p>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-5 rounded-b-2xl">
                         <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Robust Match Quality</span>
+                        <span class="text-2xl font-black text-brand-500">+50% ROAS</span>
                     </div>
                 </div>
 
                 <!-- Story 3 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
+                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
+                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
+                            <span class="text-xs text-slate-500">Isleño Homes</span>
                         </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Meta Dynamic Ads & Event Governance</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Inconsistent telemetry naming conventions, missing deduplication data layers, and catalog alignment gaps preventing deployment of dynamic ads.</p>
-                            <p><strong>Task:</strong> Standardize pixel telemetry, enforce deterministic identifier mapping, and define data models for catalog ingestion.</p>
-                            <p><strong>Action:</strong> Implemented a secure event_id strategy matching checkout IDs across web and mobile. Reorganized standard taxonomy endpoints with strict custom schemas mapping context items cleanly.</p>
+                        <h4 class="text-lg font-bold text-white mb-4">AI WhatsApp Sales Assistant Automation</h4>
+                        <div class="space-y-4 text-sm text-slate-400 leading-relaxed">
+                            <p><strong class="text-slate-300">Situation:</strong> High-intent inbound property leads were dropping off entirely because manual follow-ups from the sales team took hours or days, causing a massive bottleneck in scheduled property viewings.</p>
+                            <p><strong class="text-slate-300">Task:</strong> Architect and deploy a fully automated, AI-driven workflow capable of responding to incoming leads instantly, in their native language, with highly accurate and specific property data.</p>
+                            <p><strong class="text-slate-300">Action:</strong> I built a sophisticated multi-layer enrichment pipeline connecting n8n, Monday CRM, ActiveCampaign, and GPT. When a message arrived, the workflow scraped the live property URL to extract context. I applied a strict prompt template enforcing a 450-character limit, automatic language matching, and guardrails to redirect pricing negotiations, ultimately delivering a clean JSON response back to WhatsApp via templates.</p>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-5 rounded-b-2xl">
                         <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+50% ROAS Improvement</span>
+                        <span class="text-2xl font-black text-brand-500">+125% Conversion Boost</span>
                     </div>
                 </div>
 
                 <!-- Story 4 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Isleño Homes</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">AI WhatsApp Sales Assistant Automation</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Inbound property leads dropped off significantly because our sales follow-up was manual, and response times were too long.</p>
-                            <p><strong>Task:</strong> Build an end-to-end automated system that replies to leads immediately in the correct language with exact property details.</p>
-                            <p><strong>Action:</strong> Integrated n8n, Monday CRM, ActiveCampaign, and GPT. Programmed a workflow that scrapes live property pages upon incoming message triggers and replies dynamically within a 450-character limit.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+125% Conversion Boost</span>
-                    </div>
-                </div>
-
-                <!-- Story 5 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Isleño Homes</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">AI-Powered Cross-Sell Engine</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Evergreen marketing ads linked to properties that were already sold, creating dead-ends and customer drop-offs.</p>
-                            <p><strong>Task:</strong> Build a system to suggest matching alternatives dynamically (using price, rooms, and location thresholds) to maintain booking momentum.</p>
-                            <p><strong>Action:</strong> Added checks in ActiveCampaign triggering n8n scenarios. Implemented semantic GPT node matches across the database and updated users automatically with alternative links.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+70% Booked Viewings</span>
-                    </div>
-                </div>
-
-                <!-- Story 6 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Braze SDK Custom Integration</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Needed to integrate mobile lifecycle marketing tools from scratch for iOS & Android with custom behaviors and event structures.</p>
-                            <p><strong>Task:</strong> Implement and QA Braze SDK end-to-end to support triggered multi-channel CRM onboarding flows.</p>
-                            <p><strong>Action:</strong> Collaborated with dev squads to align custom JSON payloads. Designed the testing protocol, established push-token registrations, and supported marketing through IP warming workflows.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">98% Push Delivery Rate</span>
-                    </div>
-                </div>
-
-                <!-- Story 7 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Braze Pre-existing Push Token Migration</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> App released prior to Braze SDK implementation, leaving thousands of legacy push tokens unregistered and unaddressable inside Braze.</p>
-                            <p><strong>Task:</strong> Manually and securely ingest existing user device tokens into the newly configured Braze accounts.</p>
-                            <p><strong>Action:</strong> Programmed a rate-limited Node.js script querying local DB user entries and posting matched batch requests using Braze's `/users/track` secure API endpoint with proper error handles.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">50K+ Ingested & +15% Subscriptions</span>
-                    </div>
-                </div>
-
-                <!-- Story 8 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Locke Hotels</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Regional Analytics Enablement</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> High central operational overhead because local hotel marketing teams lacked the training to navigate Adobe Analytics dashboard interfaces.</p>
-                            <p><strong>Task:</strong> Elevate global data maturity and local team self-sufficiency through structured education programs.</p>
-                            <p><strong>Action:</strong> Designed and conducted a dual-track webinar program (covering beginners' fundamentals and advanced segmented breakdowns) alongside custom visual templates.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">-30% Ad-Hoc Requests</span>
-                    </div>
-                </div>
-
-                <!-- Story 9 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Isleño Homes</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">ActiveCampaign & Monday CRM Integration</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> No marketing automation was established at Isleño, forcing sales agents to send outreach and follow-ups manually.</p>
-                            <p><strong>Task:</strong> Connect Monday CRM dynamically with ActiveCampaign to enable automated trigger journeys with real-time syncs.</p>
-                            <p><strong>Action:</strong> Built webhook-driven automation pipelines inside n8n to format, sanitize, and pass data records bi-directionally without infinite loop triggers.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+80% Booking Rate Uplift</span>
-                    </div>
-                </div>
-
-                <!-- Story 10 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Locke Hotels</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Metasearch Integration (Bookassist)</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> No metasearch tracking, resulting in high OTA commission rates and lack of parity visibility across travel publishers.</p>
-                            <p><strong>Task:</strong> Configure real-time API XML connectivity feeds with Bookassist for Google Hotel Ads and TripAdvisor.</p>
-                            <p><strong>Action:</strong> Coordinated with engineers to build robust pricing feeds. Monitored delivery rates and built pricing intelligence models to detect OTA undercut behaviors.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Metasearch Traffic Tripled</span>
-                    </div>
-                </div>
-
-                <!-- Story 11 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
-                            <span class="text-xs text-slate-500">Hostelworld</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">SEM Incrementality Bidding Framework</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Bidding blindly on recurring users, paying high acquisition costs for conversions that would have occurred organically.</p>
-                            <p><strong>Task:</strong> Isolate incremental lift and optimize bidding efficiency using Customer Match segments.</p>
-                            <p><strong>Action:</strong> Split first-party audience datasets into test and control groups. Tested bid sensitivity variations (+15%/-15%) over a 30-day window.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+50% High-ATV Lift</span>
-                    </div>
-                </div>
-
-                <!-- Story 12 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
-                            <span class="text-xs text-slate-500">Isleño Homes</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Sender Identity & Tone A/B Experiment</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Low open rates and poor booking performance caused by automated campaign emails from generic marketing domains.</p>
-                            <p><strong>Task:</strong> Test hypothesis that warm, human outreach from assigned agents out-performs generic newsletters.</p>
-                            <p><strong>Action:</strong> Configured a split test with 1,500 active contacts. Managed execution until reaching a clean 95% statistical significance threshold.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+40% Bookings Increase</span>
-                    </div>
-                </div>
-
-                <!-- Story 13 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
-                            <span class="text-xs text-slate-500">GetDreams</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Affiliate Funnel Incentive Experiment</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Affiliate publishers prioritized competitors because completed applications took too long to attribute conversion credits.</p>
-                            <p><strong>Task:</strong> Restructure incentive mechanisms earlier in the funnel to trigger publisher engagement while managing CAC risk.</p>
-                            <p><strong>Action:</strong> Shifted payout model to a lower CPA for initiated applications, paired with an optimized application funnel to prevent downstream dropoff.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+300% Affiliate Traffic</span>
-                    </div>
-                </div>
-
-                <!-- Story 14 -->
                 <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
                             <span class="text-xs text-slate-500">GetDreams</span>
                         </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Unified Marketing Measurement</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Budget planning relies too much on last-click models, misattributing upper-funnel influence on iOS devices.</p>
-                            <p><strong>Task:</strong> Build a unified attribution source combining MMM, incrementality tests, and multi-touch modeling.</p>
-                            <p><strong>Action:</strong> Gathered, cleaned, and reconciled 2 years of granular channel metrics. Replaced last-click reporting with a custom time-decay attribution model.</p>
+                        <h4 class="text-lg font-bold text-white mb-4">Unified Marketing Measurement Architecture</h4>
+                        <div class="space-y-4 text-sm text-slate-400 leading-relaxed">
+                            <p><strong class="text-slate-300">Situation:</strong> Global budget planning was heavily skewed by last-click models that misattributed upper-funnel channel influence. Furthermore, with 70% of our user base on iOS, Apple's ATT privacy rules restricted us to delayed and aggregated SKAdNetwork data, clouding our true acquisition ROI.</p>
+                            <p><strong class="text-slate-300">Task:</strong> Lead the technical data alignment required to transition the business to a Unified Marketing Measurement (UMM) framework, bridging the gap between Marketing, Finance, and external Data Science teams.</p>
+                            <p><strong class="text-slate-300">Action:</strong> I extracted, reconciled, and cleansed 24 months of historical cross-channel logs from Google, Meta, and Apple Search Ads. I resolved deep discrepancies between marketing platforms, our MMP, and financial records to forge a single source of truth. I defined rigid conversion taxonomies to ensure the data science team could cleanly train a time-decay multi-touch attribution (MTA) model calibrated by incrementality tests.</p>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-5 rounded-b-2xl">
                         <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Clean Conversion Visibility</span>
-                    </div>
-                </div>
-
-                <!-- Story 15 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Sustainable Dreams</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Python Opera Reporting Automation</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Team spent hours manually downloading daily Opera reports from emails and typing metrics into Google Sheets.</p>
-                            <p><strong>Task:</strong> Automate data extraction and transfer from incoming mail attachments directly to cloud spreadsheets.</p>
-                            <p><strong>Action:</strong> Developed a Python script to scan inbox threads, extract report tables, and map them to Sheets using API credentials.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">0 Manual Entry Hours</span>
-                    </div>
-                </div>
-
-                <!-- Story 16 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">DemandLab</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Fintech Market Scraper & Data Enrichment</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Needed a highly targeted fintech segment list, but public profile platforms were gated or protected with anti-scraping systems.</p>
-                            <p><strong>Task:</strong> Build a programmatic crawler to enrich company metadata securely at scale without triggering blocks.</p>
-                            <p><strong>Action:</strong> Programmed a Python system using Selenium and BeautifulSoup. Searched Google search indices using advanced site operators to collect profile URLs.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">500 enriched fintech targets</span>
-                    </div>
-                </div>
-
-                <!-- Story 17 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Analytics Team</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Google Ads Anomaly Detection Script</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Complexity of monitoring dozens of campaigns led to unnoticed delivery issues and budget burn spikes.</p>
-                            <p><strong>Task:</strong> Implement automated event-driven alerts to notify the team of unusual campaign metrics immediately.</p>
-                            <p><strong>Action:</strong> Wrote a Javascript script using the Google Ads API to fetch real-time metrics. Programmed an integrated Node.js script to check thresholds and trigger email alerts.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Zero Sped Leakage</span>
-                    </div>
-                </div>
-
-                <!-- Story 18 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Product Analytics</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Product Feature Success Metrics & Analytics</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> PM team lacked product engagement telemetry to measure the adoption of a new search filter feature.</p>
-                            <p><strong>Task:</strong> Define tracking taxonomies and build analytics reporting to validate user adoption metrics.</p>
-                            <p><strong>Action:</strong> Built custom GA4 event tags in GTM to monitor menu expansions and filter option clicks. Visualized tracking logs in Looker Studio dashboards.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Telemetry Aligned with PMs</span>
-                    </div>
-                </div>
-
-                <!-- Story 19 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="growth">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Growth & Ads</span>
-                            <span class="text-xs text-slate-500">Growth Engineering</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Email Soft Opt-In Signup Optimization</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Low opt-in rates because only one of four marketing mailing lists was selected by default at signup.</p>
-                            <p><strong>Task:</strong> Streamline email onboarding while maintaining strict GDPR compliance guidelines.</p>
-                            <p><strong>Action:</strong> Migrated database schemas to consolidate four channels into one unified newsletter preference, keeping it checked by default.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+70% Opt-In Growth</span>
-                    </div>
-                </div>
-
-                <!-- Story 20 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">DemandLab</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Firebase Mobile Analytics Implementation</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Client needed cross-device user mapping, but mobile telemetry didn't match their GA4 web definitions.</p>
-                            <p><strong>Task:</strong> Align cross-device user mapping across web and mobile platforms.</p>
-                            <p><strong>Action:</strong> Programmed SHA-256 user ID hashing across mobile app events. Created detailed tracking specifications mapping parameters for development teams.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Unified Cross-Device Analytics</span>
-                    </div>
-                </div>
-
-                <!-- Story 21 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="automation">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">Automation & AI</span>
-                            <span class="text-xs text-slate-500">Competitive Intelligence</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">Google Search Ads Scraper & Tracker</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> High manual overhead tracking competitors' real-time Google search ads and pricing shifts.</p>
-                            <p><strong>Task:</strong> Automate search results capture and parse ad metadata programmatically.</p>
-                            <p><strong>Action:</strong> Developed a Node.js scraper using Playwright to run headless browsers, parse HTML, extract data-text-ad tags, and update Google Sheets automatically.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Real-Time Competitor Insights</span>
-                    </div>
-                </div>
-
-                <!-- Story 22 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Dreams</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">SKAN Conversion Mapping (Adjust)</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Missing key event conversion signals for iOS campaign optimization following Apple's privacy-friendly framework changes.</p>
-                            <p><strong>Task:</strong> Implement dynamic 6-bit mapping in Adjust to measure onboarding performance accurately.</p>
-                            <p><strong>Action:</strong> Designed bit-based metrics mapping user milestones (registrations, deposits, setups) and deployed SDK event tracking logic.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">+30% iOS ROAS Lift</span>
-                    </div>
-                </div>
-
-                <!-- Story 23 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Analytics</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">GA4 Empty Event SQL Debugging</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Dropdown menu interaction metrics were recording blank values in production dashboards.</p>
-                            <p><strong>Task:</strong> Determine the root cause of blank value issues across dynamic customer events.</p>
-                            <p><strong>Action:</strong> Queried raw GA4 logs in BigQuery using LAG() window functions. Discovered CSS collisions from a temporary landing page element deployed within a specific time window.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">100% Tracking Resolution</span>
-                    </div>
-                </div>
-
-                <!-- Story 24 -->
-                <div class="story-card bg-slate-950 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between transition duration-300 hover:scale-[1.01] hover:border-slate-700" data-category="martech">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-bold text-accent-500 uppercase tracking-widest bg-accent-500/10 px-2.5 py-1 rounded-md">MarTech & Tracking</span>
-                            <span class="text-xs text-slate-500">Penske</span>
-                        </div>
-                        <h4 class="text-lg font-bold text-white mb-3">BigQuery Funnel Data Modeling</h4>
-                        <div class="space-y-3 text-xs text-slate-400">
-                            <p><strong>Situation:</strong> Client couldn't identify whether users utilized page filters before dropping off, as raw GA4 logs weren't segmented by session behavior.</p>
-                            <p><strong>Task:</strong> Build session-level behavioral models to categorize user drop-off trends.</p>
-                            <p><strong>Action:</strong> Designed multi-level CTE views in BigQuery mapping session actions ("visit", "filter", "select"). Integrated output files into Looker Studio dashboards.</p>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between bg-brand-500/5 -mx-6 -mb-6 p-4 rounded-b-2xl">
-                        <span class="text-xs text-brand-500 font-extrabold uppercase tracking-wider">RESULT</span>
-                        <span class="text-xl font-black text-brand-500">Actionable Drop-off Analysis</span>
+                        <span class="text-2xl font-black text-brand-500">Clean Unified Visibility</span>
                     </div>
                 </div>
 
@@ -1332,20 +929,16 @@
 
             // Set multipliers based on deployed switches
             let cacMultiplier = 1.0;
-            let trackingEfficiencyBoost = 0;
             let optinBoost = 0;
 
             if (checkAffiliate.checked) {
                 cacMultiplier *= 0.50; // -50% CAC reduction based on eDreams success story
-                trackingEfficiencyBoost += 50;
             }
             if (checkMeta.checked) {
                 cacMultiplier *= 0.85; // Additional -15% acquisition savings
-                trackingEfficiencyBoost += 15;
             }
             if (checkBot.checked) {
                 cacMultiplier *= 0.90; // CRM automation saves sales resource time
-                trackingEfficiencyBoost += 10;
             }
             if (checkSoft.checked) {
                 optinBoost += 70; // +70% list growth based on our soft-optin feature
@@ -1354,19 +947,17 @@
             const targetCac = cacInput * cacMultiplier;
             const absoluteCacReductionPercent = Math.round((1 - (targetCac / cacInput)) * 100);
 
-            // Annual customer volume outputs
-            const baseAnnualCustomers = (spend / cacInput) * 12;
-            const optimizedAnnualCustomers = (spend / targetCac) * 12;
-            const differenceVolume = Math.round(optimizedAnnualCustomers - baseAnnualCustomers);
-
-            // Total financial savings output
+            // Annual metrics calculations
             const annualSpend = spend * 12;
-            const baseCustomerCostForSameOptimizedVolume = optimizedAnnualCustomers * cacInput;
-            const simulatedSavings = baseCustomerCostForSameOptimizedVolume - annualSpend;
+            const currentAnnualVolume = annualSpend / cacInput;
+            const optimizedAnnualVolume = annualSpend / targetCac;
+
+            // Formula Fix: Financial savings calculated as cash saved if maintaining current acquisition volume
+            const simulatedSavings = currentAnnualVolume * (cacInput - targetCac);
 
             // Render calculations inside fields
             resultSavings.innerText = '$' + Math.round(simulatedSavings).toLocaleString();
-            resultVolume.innerText = Math.round(optimizedAnnualCustomers).toLocaleString();
+            resultVolume.innerText = Math.round(optimizedAnnualVolume).toLocaleString();
             resultEfficiency.innerText = absoluteCacReductionPercent + '%';
             resultOptin.innerText = '+' + optinBoost + '%';
         }
